@@ -1,0 +1,170 @@
+/**
+ * SportMach - Barra de Navegación Modular y Enrutador Multipágina
+ * Conecta todos los archivos HTML individuales en un flujo continuo.
+ */
+
+const SPORTMACH_ROUTES = [
+  { id: "inicio", label: "Inicio", file: "index.html", icon: "home", inMainNav: true },
+  { id: "torneos", label: "Torneos", file: "torneos.html", icon: "emoji_events", inMainNav: true },
+  { id: "canchas", label: "Canchas", file: "canchas.html", icon: "stadium", inMainNav: true },
+  { id: "grupos", label: "Grupos", file: "grupos.html", icon: "groups", inMainNav: true },
+  { id: "ranking", label: "Ranking", file: "ranking.html", icon: "leaderboard", inMainNav: true },
+  { id: "planes", label: "Planes Pro", file: "planes.html", icon: "workspace_premium", inMainNav: true },
+  { id: "publicar", label: "Publicar", file: "publicar.html", icon: "add_circle", inMainNav: false },
+  { id: "mensajes", label: "Mensajes", file: "mensajes.html", icon: "chat_bubble", inMainNav: false },
+  { id: "notificaciones", label: "Notificaciones", file: "notificaciones.html", icon: "notifications", inMainNav: false },
+  { id: "perfil", label: "Mi Perfil", file: "perfil.html", icon: "person", inMainNav: false },
+  { id: "historial", label: "Mi Historial", file: "historial.html", icon: "history", inMainNav: false },
+  { id: "login", label: "Iniciar Sesión", file: "login.html", icon: "login", inMainNav: false },
+  { id: "registro", label: "Registro", file: "registro.html", icon: "person_add", inMainNav: false }
+];
+
+document.addEventListener("DOMContentLoaded", () => {
+  const navContainer = document.getElementById("sportmach-navbar");
+  if (!navContainer) return;
+
+  // Detectar el archivo actual desde la URL
+  const currentPath = window.location.pathname;
+  const currentFile = currentPath.substring(currentPath.lastIndexOf("/") + 1) || "index.html";
+
+  // Generar enlaces principales (Desktop)
+  const mainLinksHTML = SPORTMACH_ROUTES.filter(r => r.inMainNav).map(route => {
+    const isActive = currentFile.toLowerCase() === route.file.toLowerCase();
+    const activeClasses = isActive
+      ? "bg-[#00e677]/15 text-[#00e677] font-bold"
+      : "text-gray-300 hover:bg-[#18261f] hover:text-white font-medium";
+
+    return `
+      <a href="${route.file}" class="px-3 py-2 rounded-lg text-sm transition-colors ${activeClasses}">
+        ${route.label}
+      </a>
+    `;
+  }).join("");
+
+  // Generar enlaces menú móvil
+  const mobileLinksHTML = SPORTMACH_ROUTES.filter(r => r.inMainNav).map(route => {
+    const isActive = currentFile.toLowerCase() === route.file.toLowerCase();
+    const activeClasses = isActive
+      ? "bg-[#00e677]/15 text-[#00e677] font-bold"
+      : "text-gray-200 hover:bg-[#22342b]";
+
+    return `
+      <a href="${route.file}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm ${activeClasses}">
+        <span class="material-symbols-outlined text-lg">${route.icon}</span>
+        <span>${route.label}</span>
+      </a>
+    `;
+  }).join("");
+
+  // Inyectar la estructura completa de la barra de navegación
+  navContainer.innerHTML = `
+    <header class="sticky top-0 z-50 w-full border-b border-[#283930] bg-[#0f1713]/95 backdrop-blur-md font-['Lexend',sans-serif]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex h-16 items-center justify-between gap-4">
+          
+          <!-- Logo con enlace a Inicio -->
+          <a href="index.html" class="flex items-center gap-2.5 group">
+            <div class="flex size-10 items-center justify-center rounded-xl bg-[#00e677] text-[#0f1713] shadow-lg shadow-[#00e677]/20 transition-transform group-hover:scale-105">
+              <span class="material-symbols-outlined font-bold">sports_soccer</span>
+            </div>
+            <div>
+              <span class="text-xl font-black tracking-tight text-white">Sport<span class="text-[#00e677]">Mach</span></span>
+              <span class="hidden sm:block text-[10px] uppercase tracking-widest text-gray-400">Red Deportiva</span>
+            </div>
+          </a>
+
+          <!-- Navegación Central Desktop -->
+          <nav class="hidden lg:flex items-center gap-1">
+            ${mainLinksHTML}
+          </nav>
+
+          <!-- Acciones Derecha -->
+          <div class="flex items-center gap-2">
+            <!-- Botón Publicar -->
+            <a href="publicar.html" class="hidden sm:flex items-center gap-1.5 bg-[#00e677] hover:bg-[#00b35c] text-[#0f1713] font-bold text-xs px-3.5 py-2 rounded-lg transition-all">
+              <span class="material-symbols-outlined text-base">add_circle</span>
+              <span>Publicar</span>
+            </a>
+
+            <!-- Mensajes -->
+            <a href="mensajes.html" class="relative p-2 rounded-lg ${currentFile === 'mensajes.html' ? 'text-[#00e677] bg-[#18261f]' : 'text-gray-300 hover:bg-[#18261f] hover:text-[#00e677]'} transition-colors" title="Mensajes">
+              <span class="material-symbols-outlined">chat_bubble</span>
+              <span class="absolute top-1.5 right-1.5 size-2 rounded-full bg-[#00e677]"></span>
+            </a>
+
+            <!-- Notificaciones -->
+            <a href="notificaciones.html" class="relative p-2 rounded-lg ${currentFile === 'notificaciones.html' ? 'text-[#00e677] bg-[#18261f]' : 'text-gray-300 hover:bg-[#18261f] hover:text-[#00e677]'} transition-colors" title="Notificaciones">
+              <span class="material-symbols-outlined">notifications</span>
+              <span class="absolute top-1 right-1 flex size-4 items-center justify-center rounded-full bg-[#00e677] text-[10px] font-bold text-[#0f1713]">3</span>
+            </a>
+
+            <!-- Menú Desplegable de Usuario -->
+            <div class="relative">
+              <button id="sm-user-menu-btn" type="button" class="flex items-center gap-2 pl-2 pr-1.5 py-1 rounded-full bg-[#18261f] border border-[#283930] hover:border-[#00e677]/50 transition-colors">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="Perfil" class="size-7 rounded-full object-cover" />
+                <span class="hidden md:block text-xs font-semibold text-white">Carlos M.</span>
+                <span class="material-symbols-outlined text-gray-400 text-base">expand_more</span>
+              </button>
+
+              <div id="sm-user-dropdown" class="hidden absolute right-0 mt-2 w-52 rounded-xl bg-[#18261f] border border-[#283930] shadow-2xl py-2 z-50">
+                <a href="perfil.html" class="flex items-center gap-2.5 px-4 py-2 text-sm text-gray-200 hover:bg-[#22342b] hover:text-[#00e677]">
+                  <span class="material-symbols-outlined text-lg">person</span> Mi Perfil
+                </a>
+                <a href="historial.html" class="flex items-center gap-2.5 px-4 py-2 text-sm text-gray-200 hover:bg-[#22342b] hover:text-[#00e677]">
+                  <span class="material-symbols-outlined text-lg">history</span> Mi Historial
+                </a>
+                <a href="publicar.html" class="flex items-center gap-2.5 px-4 py-2 text-sm text-gray-200 hover:bg-[#22342b] hover:text-[#00e677]">
+                  <span class="material-symbols-outlined text-lg">lightbulb</span> Publicar Idea
+                </a>
+                <div class="my-1 border-t border-[#283930]"></div>
+                <a href="registro.html" class="flex items-center gap-2.5 px-4 py-2 text-sm text-gray-200 hover:bg-[#22342b] hover:text-[#00e677]">
+                  <span class="material-symbols-outlined text-lg">person_add</span> Crear Cuenta
+                </a>
+                <a href="login.html" class="flex items-center gap-2.5 px-4 py-2 text-sm text-red-400 hover:bg-[#22342b]">
+                  <span class="material-symbols-outlined text-lg">logout</span> Cerrar Sesión
+                </a>
+              </div>
+            </div>
+
+            <!-- Botón Hamburguesa Móvil -->
+            <button id="sm-mobile-menu-btn" type="button" class="lg:hidden p-2 rounded-lg text-gray-300 hover:bg-[#18261f]">
+              <span class="material-symbols-outlined">menu</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Menú Desplegable Móvil -->
+      <div id="sm-mobile-menu" class="hidden lg:hidden border-t border-[#283930] bg-[#18261f] px-4 py-3 space-y-1">
+        ${mobileLinksHTML}
+        <div class="pt-2 mt-2 border-t border-[#283930]">
+          <a href="publicar.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-bold text-[#00e677] hover:bg-[#22342b]">
+            <span class="material-symbols-outlined text-lg">add_circle</span>
+            <span>Publicar Idea o Partido</span>
+          </a>
+        </div>
+      </div>
+    </header>
+  `;
+
+  // Eventos para desplegables
+  const userBtn = document.getElementById("sm-user-menu-btn");
+  const userDropdown = document.getElementById("sm-user-dropdown");
+  const mobileBtn = document.getElementById("sm-mobile-menu-btn");
+  const mobileMenu = document.getElementById("sm-mobile-menu");
+
+  userBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    userDropdown.classList.toggle("hidden");
+  });
+
+  mobileBtn.addEventListener("click", () => {
+    mobileMenu.classList.toggle("hidden");
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!userDropdown.contains(e.target) && !userBtn.contains(e.target)) {
+      userDropdown.classList.add("hidden");
+    }
+  });
+});
