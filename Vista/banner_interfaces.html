@@ -1,0 +1,211 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión</title>
+
+    <!-- CSS -->
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+        }
+
+        /* Menú lateral */
+
+        .sidebar {
+            width: 260px;
+            background: #1e293b;
+            color: white;
+            padding: 20px;
+        }
+
+        .sidebar h2 {
+            margin-bottom: 25px;
+        }
+
+        /* Botones principales */
+
+        .sidebar button {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 10px;
+            background: #334155;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .sidebar button:hover {
+            background: #475569;
+        }
+
+        /* Submenús */
+
+        .submenu {
+            display: none;
+            padding-left: 15px;
+        }
+
+        .submenu a {
+            display: block;
+            padding: 12px;
+            color: #cbd5e1;
+            cursor: pointer;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .submenu a:hover {
+            background: #475569;
+        }
+
+        /* Área de contenido */
+
+        .main-content {
+            flex: 1;
+            padding: 15px;
+            min-width: 0;
+        }
+
+        iframe {
+            width: 100%;
+            height: calc(100vh - 30px);
+            border: none;
+            border-radius: 10px;
+            background: white;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- MENÚ LATERAL -->
+
+    <aside class="sidebar">
+
+        <h2>Mi Sistema</h2>
+
+        <!-- Gestión documental -->
+
+        <button onclick="toggleMenu('documentos')">
+            Gestión documental ▼
+        </button>
+
+        <div id="documentos" class="submenu">
+
+            <a onclick="cargarPagina('1. GESTION_DE_DOCUMENTOS.html')">
+                Gestion de Documentos
+            </a>
+
+            <a onclick="cargarPagina('pages/consulta.html')">
+                Consultar documentos
+            </a>
+
+        </div>
+
+
+        <!-- Gestión de novedades -->
+
+        <button onclick="toggleMenu('novedades')">
+            Gestión de novedades ▼
+        </button>
+
+        <div id="novedades" class="submenu">
+
+            <a onclick="cargarPagina('pages/novedades.html')">
+                Registro de novedades
+            </a>
+
+        </div>
+
+
+        <!-- Administración -->
+
+        <button onclick="toggleMenu('administracion')">
+            Administración ▼
+        </button>
+
+        <div id="administracion" class="submenu">
+
+            <a onclick="cargarPagina('pages/usuarios.html')">
+                Usuarios
+            </a>
+
+            <a onclick="cargarPagina('pages/reportes.html')">
+                Reportes
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- CONTENIDO PRINCIPAL -->
+
+    <main class="main-content">
+
+        <iframe
+            id="visor"
+            src="pages/inicio.html"
+            title="Módulos del sistema">
+        </iframe>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // Abrir y cerrar submenús
+
+        function toggleMenu(id) {
+
+            const menu = document.getElementById(id);
+
+            if (menu.style.display === "block") {
+
+                menu.style.display = "none";
+
+            } else {
+
+                menu.style.display = "block";
+
+            }
+
+        }
+
+
+        // Cargar archivos HTML dentro del iframe
+
+        function cargarPagina(ruta) {
+
+            const visor = document.getElementById("visor");
+
+            visor.src = ruta;
+
+        }
+
+    </script>
+
+</body>
+
+</html>
+```
